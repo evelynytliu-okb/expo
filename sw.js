@@ -1,33 +1,16 @@
-// MEDICA 2026 出差手冊：離線快取。版本 20261118-234641（每次 build 都會變 → 瀏覽器會自動裝新版）
-const CACHE = 'medica26';
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
-self.addEventListener('install', e => {
-  // 一定從網路抓新頁面（cache:'reload' 跳過 HTTP 快取），存進快取後立刻接手
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u =>
-    fetch(new Request(u, {cache: 'reload'})).then(r => { if (r.ok) return c.put(u, r); })
-  ))).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.pathname.endsWith('version.json') || url.pathname.endsWith('sw.js')) return;   // 永遠問網路
-  const sameOrigin = url.origin === self.location.origin;
-  const font = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (!sameOrigin && !font) return;
-  if (req.cache === 'reload' || req.cache === 'no-store') {             // 「檢查更新」或強制重新整理：走網路並更新快取
-    e.respondWith(fetch(req).then(res => {
-      if (res.ok && sameOrigin) caches.open(CACHE).then(c => c.put(req, res.clone()));
-      return res;
-    }).catch(() => caches.match(req, {ignoreSearch: true})));
-    return;
-  }
-  e.respondWith(caches.open(CACHE).then(async c => {
-    const hit = await c.match(req, {ignoreSearch: sameOrigin});
-    if (hit) return hit;                                          // 有存就用存的（省流量、離線可用）
-    const res = await fetch(req);
-    if (res.ok || res.type === 'opaque') c.put(req, res.clone());
-    return res;
-  }));
-});
+// 展覽手冊入口：先問網路、沒網路才用存的。各展手冊在自己的資料夾有自己的 sw.js，這裡不碰。版本 20261224-170004
+const HOME = 'okb-expo-home', FILES = ['./', './index.html', './manifest.webmanifest'];
+const base = self.registration.scope;
+self.addEventListener('install', e => e.waitUntil(caches.open(HOME).then(c => Promise.all(FILES.map(u => fetch(new Request(u, {cache: 'reload'})).then(r => r.ok && c.put(u, r))))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  // MEDICA 手冊 2026-12 從根目錄搬到 medica2026/：把手機裡存過的發音檔一起搬過去，舊首頁丟掉
+  let moved = false;
+  if (await caches.has('medica26')) { const c = await caches.open('medica26');
+    for (const req of await c.keys()) { if (!req.url.startsWith(base)) continue; const rest = req.url.slice(base.length); if (rest.includes('/')) continue;
+      if (/\.bin$/.test(rest)) { const r = await c.match(req); if (r) await c.put(base + 'medica2026/' + rest, r); }
+      moved = true; await c.delete(req); } }
+  await self.clients.claim();
+  if (moved) for (const w of await self.clients.matchAll({type: 'window'})) if (FILES.some(f => new URL(f, base).href === w.url.split(/[?#]/)[0])) w.navigate(w.url).catch(() => {}); })()));
+self.addEventListener('fetch', e => { const u = e.request.url.split(/[?#]/)[0];
+  if (e.request.method !== 'GET' || !FILES.some(f => new URL(f, base).href === u)) return;
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(HOME).then(c => c.put(u, k)); } return r; }).catch(() => caches.open(HOME).then(c => c.match(u)))); });

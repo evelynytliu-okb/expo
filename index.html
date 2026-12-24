@@ -4,40 +4,179 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#003057">
 <title>OKB 展覽手冊</title><link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--navy:#003057;--orange:#FF5C39;--bg:#F3F5F8;--fg:#0E1B2A;--muted:#5A6878;--line:#DCE2EA;--surface:#fff;--link:#003057}
-@media (prefers-color-scheme:dark){:root{--bg:#08131F;--fg:#E7EEF6;--muted:#9AAABB;--line:#22384F;--surface:#0F2133;--link:#BFD6EC;color-scheme:dark}}
+@font-face{font-family:"OKB Latin";src:url(assets/latin.woff2?55f1054d) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"OKB Han";src:url(assets/han-400.woff2?f8aea039) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"OKB Han";src:url(assets/han-600.woff2?78b0cb28) format("woff2");font-weight:600;font-display:swap}
+:root{--navy:#003057;--deep:#00223F;--orange:#FF5C39;--ice:#C6D8E8;--page:#EEF3F7;--wall:#fff;--ink:#0A2540;--steel:#50677E;--line:#D3DEE8;
+  --f:"OKB Latin","OKB Han","Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;--pad:max(20px,env(safe-area-inset-left,0px))}
+@media (prefers-color-scheme:dark){:root{--page:#071725;--ink:#E6EEF6;--steel:#9DB1C4;--line:#1F3A54;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
-.band{background:var(--navy);color:#fff;padding:max(26px,env(safe-area-inset-top,0px)) 0 30px}
-.in{max-width:960px;margin:0 auto;padding:0 16px}
-.band h1{margin:0;font-size:30px;line-height:1.2;font-weight:700}
-.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px}
-.book{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;display:flex;flex-direction:column}
-.go{display:grid;gap:2px;padding:16px 18px 14px;color:#fff;text-decoration:none;border-radius:10px}
-.go b{font-size:21px;line-height:1.3}.go span{color:#C9D8E6;font-size:14.5px}
-.go i{font-style:normal;font-weight:600;margin-top:10px;justify-self:start;background:#fff;color:#003057;border-radius:8px;padding:8px 16px;font-size:15px}
-.book .sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:48px;padding:6px 18px;border-top:1px solid rgba(255,255,255,.2);font-size:14.5px}
-.book .sub a{color:#fff;text-underline-offset:3px;padding:6px 0}
-.kept{display:flex;align-items:center;gap:10px;margin-left:auto;color:#C9D8E6;font-size:14px}.kept[hidden]{display:none}
-.kept button{color:#fff;border-color:rgba(255,255,255,.35)}
-.go:hover i{background:#FFE4DD}
-main.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px 28px;margin-top:28px;align-items:start}
-h2{font-size:18px;margin:0 0 8px}
-ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-right:10px}li:first-child{border-top:0}
-li a{flex:1;min-width:0;padding:11px 0 11px 14px;color:var(--link);text-decoration:none;display:grid}
-li a:hover b{text-decoration:underline;text-underline-offset:3px}
-li span{color:var(--muted);font-size:14px}
-button{font:inherit;font-size:14px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;white-space:nowrap;min-width:84px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.6 var(--f)}
+.in{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+
+.hall{background:var(--navy);color:#fff;position:relative;overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+.top{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px;position:relative;z-index:3}
+.top img{height:38px;width:auto;display:block}
+.top strong{font-weight:600;font-size:16px;padding-left:14px;border-left:1px solid rgba(255,255,255,.28)}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;padding:8px 12px;border-radius:6px;color:var(--ice);font-size:15px}
+.top nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.stages{display:grid}
+.stage{grid-area:1/1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 24px;align-items:center;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+.stage.on{visibility:visible;opacity:1;transition:opacity .35s}
+.copy{position:relative;z-index:2;padding:4px 0 34px}
+.stage h2{font-weight:800;font-size:clamp(46px,6.4vw,88px);line-height:.98;letter-spacing:-.03em}
+.stage h2 span{display:block;font-weight:300;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin-top:26px;font-size:16.5px}
+.facts dt{color:var(--ice)}
+.facts dd{font-weight:600}
+.count{margin-top:18px;color:#fff;font-size:16.5px}
+.count b{font-weight:800;font-size:1.5em;font-variant-numeric:tabular-nums;margin:0 .12em}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:17px}
+.go .main{background:var(--orange);color:#001B33}
+.go .main:hover{background:#FF7759}
+.go .alt{border:1.5px solid rgba(255,255,255,.45)}
+.go .alt:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.kept{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:16px;color:var(--ice);font-size:14.5px}
+.kept button{background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+.booth{position:relative;z-index:2;align-self:end;margin-bottom:-56px}
+.booth::before{content:"";position:absolute;inset:-6% -14% -4%;background:radial-gradient(closest-side,rgba(122,176,220,.42),rgba(122,176,220,0));z-index:-1}
+.booth img,.booth svg{display:block;width:100%;height:auto;max-height:500px;object-fit:contain;object-position:center bottom}
+.arc{display:block;width:100%;height:auto;position:relative;z-index:1;margin-bottom:-1px}
+.arc .p{fill:var(--page)}.arc .n{fill:var(--navy)}.arc .o{fill:var(--orange)}
+
+.line{position:relative;z-index:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:26px}
+.line::before,.line::after{content:"";position:absolute;top:15px;height:4px;border-radius:2px;left:calc(50%/var(--n))}
+.line::before{right:calc(50%/var(--n));background:var(--line)}
+.line::after{width:calc(var(--now)*100%);background:var(--orange)}
+.line button{position:relative;z-index:1;background:none;border:0;padding:0 6px 8px;display:grid;justify-items:center;gap:2px;text-align:center;border-radius:10px;align-content:start}
+.line i{width:34px;height:34px;border-radius:50%;background:var(--page);border:4px solid var(--line);margin-bottom:6px;transition:border-width .2s,border-color .2s}
+.line .past i{border-color:var(--orange)}
+.line [aria-pressed=true] i{border-color:var(--orange);border-width:11px}
+.line b{font-weight:800;font-size:18px;line-height:1.25}
+.line span{color:var(--steel);font-size:14.5px;line-height:1.4}
+.line button:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+section{padding-top:76px;scroll-margin-top:0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:22px}
+.sh h2{font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:.01em}
+.sh p{color:var(--steel)}
+.card{background:none;border:0;padding:0;text-align:left;display:block;width:100%}
+.card b{color:var(--ink);font-weight:600;font-size:17px;line-height:1.35;display:block}
+.card span{color:var(--steel);font-size:14.5px;display:block}
+.card:hover b{text-decoration:underline;text-underline-offset:4px}
+
+.videos{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px 30px}
+.videos .big b{font-size:21px;margin-top:12px}
+.vt{position:relative;display:block;aspect-ratio:16/9;background:var(--navy);border-radius:6px;overflow:hidden}
+.vt img{width:100%;height:100%;object-fit:cover;display:block}
+.vt::after{content:"";position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17.5 13.5v17l14-8.5z' fill='%23001B33'/%3E%3C/svg%3E")}
+.side{display:grid;gap:16px;align-content:start}
+.side .card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.side .vt::after{width:28px;height:28px;left:8px;bottom:8px;background-size:cover}
+.more{justify-self:start;margin-top:2px;background:none;border:0;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+
+.wall{background:var(--wall);color:#0A2540;margin-top:76px;padding-top:0}
+.wall .in{padding-top:64px;padding-bottom:64px}
+.wall .sh p,.wall .card span{color:#50677E}
+.shelf{display:grid;grid-template-columns:3fr 5fr;gap:0 44px}
+.shelf h3{font-weight:600;font-size:18px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));align-items:start}
+.row .card{text-align:center;padding:0 4px}
+.row .ph{display:flex;align-items:flex-end;justify-content:center;height:190px;border-bottom:10px solid #DCE5ED;box-shadow:0 1px 0 #B9C8D5;margin:0 -4px 14px;transition:border-color .2s}
+.ph img{max-width:88%;max-height:172px;width:auto;height:auto;display:block}
+.row .card:hover .ph{border-bottom-color:var(--orange)}
+.row .card b{font-size:16px}
+.wall .card b{color:#0A2540}
+
+.co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.9fr);gap:28px}
+.co .pic{display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;margin-bottom:12px;background:var(--navy)}
+.co .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.co .txt{display:grid;align-content:start}
+.co .txt .card{padding:18px 0;border-top:1px solid var(--line)}
+.co .txt .card:last-child{border-bottom:1px solid var(--line)}
+footer{height:max(72px,env(safe-area-inset-bottom,0px))}
+
+dialog{border:0;padding:0;background:#fff;color:#0A2540;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:14px;overflow:auto}
+dialog::backdrop{background:rgba(0,27,51,.72)}
+.sheet{padding:22px 24px 24px;display:grid;gap:16px;text-align:center}
+.sheet h3{font-weight:800;font-size:23px;line-height:1.25;letter-spacing:-.01em}
+.sheet p{color:#50677E}
+.sheet svg{width:min(100%,46dvh);height:auto;display:block;margin:0 auto}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts>*{display:grid;place-items:center;min-height:50px;border-radius:8px;border:1.5px solid #003057;background:#fff;color:#003057;font-weight:600;text-decoration:none}
+.acts a{background:#003057;color:#fff}
+.acts .x{grid-column:1/-1;border-color:transparent;min-height:40px;color:#50677E}
+
+@media (max-width:860px){
+  .top nav{margin-left:0;width:100%;order:3;gap:0;margin:0 -12px}
+  .top{flex-wrap:wrap;padding-top:14px;padding-bottom:4px}
+  .top img{height:32px}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .booth{order:-1;margin:0 -6px -8px}
+  .booth img,.booth svg{max-height:40dvh}
+  .copy{padding:0 0 22px}
+  .facts{margin-top:16px;font-size:16px}.count{margin-top:12px}.go{margin-top:18px}
+  .line{margin-top:10px}
+  .line b{font-size:15.5px}.line span{font-size:13.5px}
+  section{padding-top:56px}.wall{margin-top:56px}.wall .in{padding-top:44px;padding-bottom:44px}
+  .videos{grid-template-columns:minmax(0,1fr)}
+  .side .card{grid-template-columns:128px minmax(0,1fr)}
+  .shelf{grid-template-columns:minmax(0,1fr);gap:34px 0}
+  .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 0}
+  .row .ph{height:140px}.ph img{max-height:124px}
+  .row .card b{font-size:15px}
+  .co{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.co .txt{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header class="band"><div class="in"><h1>OKB 展覽手冊</h1><div class="books"><article class="book"><a class="go" href="whx2027/"><b>WHX Dubai 2027</b><span>2027/1/25–28</span><span>Dubai Exhibition Centre・S7.D99</span><i>打開手冊</i></a><div class="sub"><a href="https://claude.ai/artifact/CGpNdwTmr8hK5JkaGm1yaS">攤位 3D</a><span class="kept" data-cache="whx27" hidden></span></div></article><article class="book"><a class="go" href="medica2026/"><b>MEDICA 2026</b><span>2026/11/16–19</span><span>Düsseldorf・3C16-5</span><i>打開手冊</i></a><div class="sub"><a href="medica2026/booth3d/">攤位 3D</a><span class="kept" data-cache="medica26" hidden></span></div></article></div></div></header>
-<main class="in"><section><h2>影片</h2><ul><li><a href="https://youtu.be/xEEO1jlkPdU" target="_blank" rel="noopener"><b>Good Voice – Listens at the Source</b><span>英文，輔聽器分離式設計短片</span></a><button type="button" data-u="https://youtu.be/xEEO1jlkPdU" aria-label="複製 Good Voice – Listens at the Source 的連結">複製連結</button></li><li><a href="https://youtu.be/o5OOetEucYc" target="_blank" rel="noopener"><b>OKmeter Match – Intro</b><span>英文，血糖儀操作影片第 1 集</span></a><button type="button" data-u="https://youtu.be/o5OOetEucYc" aria-label="複製 OKmeter Match – Intro 的連結">複製連結</button></li><li><a href="https://youtu.be/o72nFoq91eo" target="_blank" rel="noopener"><b>GV-SA0360 操作說明</b><span>中文，完整版</span></a><button type="button" data-u="https://youtu.be/o72nFoq91eo" aria-label="複製 GV-SA0360 操作說明 的連結">複製連結</button></li><li><a href="https://youtu.be/3ktjeJtjhRM" target="_blank" rel="noopener"><b>GV-SA0361 操作說明</b><span>中文，完整版</span></a><button type="button" data-u="https://youtu.be/3ktjeJtjhRM" aria-label="複製 GV-SA0361 操作說明 的連結">複製連結</button></li><li><a href="https://www.youtube.com/@okbiotech" target="_blank" rel="noopener"><b>YouTube 官方頻道</b><span>全部影片</span></a><button type="button" data-u="https://www.youtube.com/@okbiotech" aria-label="複製 YouTube 官方頻道 的連結">複製連結</button></li></ul></section><section><h2>輔聽器</h2><ul><li><a href="https://www.okbiotech.com/en/product-738317/Good-Voice-Nexus-Watch-Style-Hearing-Aids-OKB-Hearing.html" target="_blank" rel="noopener"><b>Good Voice Nexus</b><span>GV-NX1</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-738317/Good-Voice-Nexus-Watch-Style-Hearing-Aids-OKB-Hearing.html" aria-label="複製 Good Voice Nexus 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/product-731332/Good-Voice-Everyday-Hearing-Aids-OKB-Hearing.html" target="_blank" rel="noopener"><b>Good Voice Everyday</b><span>GV-SA0360</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-731332/Good-Voice-Everyday-Hearing-Aids-OKB-Hearing.html" aria-label="複製 Good Voice Everyday 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/product-738318/Good-Voice-Secure-Hearing-Amplifier-OKB-Hearing.html" target="_blank" rel="noopener"><b>Good Voice Secure</b><span>GV-SA0361</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-738318/Good-Voice-Secure-Hearing-Amplifier-OKB-Hearing.html" aria-label="複製 Good Voice Secure 的連結">複製連結</button></li></ul></section><section><h2>血糖儀</h2><ul><li><a href="https://www.okbiotech.com/en/product-731292/Blood-Glucose-Monitoring-System-OK-PRO.html" target="_blank" rel="noopener"><b>Ok Pro</b><span>OK-8DLJ</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-731292/Blood-Glucose-Monitoring-System-OK-PRO.html" aria-label="複製 Ok Pro 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/product-731317/Blood-Glucose-Monitoring-System-OKmeter-Optima.html" target="_blank" rel="noopener"><b>Optima</b><span>OK-14H</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-731317/Blood-Glucose-Monitoring-System-OKmeter-Optima.html" aria-label="複製 Optima 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/product-738315/Talking-Blood-Glucose-Monitoring-System-AutoCode.html" target="_blank" rel="noopener"><b>AutoCode</b><span>OK-A，語音</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-738315/Talking-Blood-Glucose-Monitoring-System-AutoCode.html" aria-label="複製 AutoCode 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/product-731319/Blood-Glucose-Monitoring-System-OKmeter-Direct.html" target="_blank" rel="noopener"><b>Direct</b><span>OK-1NJ</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-731319/Blood-Glucose-Monitoring-System-OKmeter-Direct.html" aria-label="複製 Direct 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/product-738316/Blood-Glucose-Monitoring-System-OKmeter-Match-Premium.html" target="_blank" rel="noopener"><b>Match Premium</b><span>OK-1GJB</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-738316/Blood-Glucose-Monitoring-System-OKmeter-Match-Premium.html" aria-label="複製 Match Premium 的連結">複製連結</button></li></ul></section><section><h2>合作與公司</h2><ul><li><a href="https://www.okbiotech.com/en/product-731322/Blood-Glucose-Monitoring-System-OEM-ODM-Services.html" target="_blank" rel="noopener"><b>OEM / ODM</b><span>貼牌代工</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-731322/Blood-Glucose-Monitoring-System-OEM-ODM-Services.html" aria-label="複製 OEM / ODM 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/product-731331/Complete-factory-Solution-Services.html" target="_blank" rel="noopener"><b>Factory Setup</b><span>在地生產試片</span></a><button type="button" data-u="https://www.okbiotech.com/en/product-731331/Complete-factory-Solution-Services.html" aria-label="複製 Factory Setup 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en/contact.html" target="_blank" rel="noopener"><b>Contact</b><span>聯絡表單</span></a><button type="button" data-u="https://www.okbiotech.com/en/contact.html" aria-label="複製 Contact 的連結">複製連結</button></li><li><a href="https://www.okbiotech.com/en" target="_blank" rel="noopener"><b>okbiotech.com</b><span>英文官網</span></a><button type="button" data-u="https://www.okbiotech.com/en" aria-label="複製 okbiotech.com 的連結">複製連結</button></li></ul></section></main>
+<header class="hall" id="top">
+  <div class="in top"><img src="assets/okb-reverse.svg" alt="OKB Smiles Connect Us"><strong>展覽手冊</strong>
+    <nav aria-label="這一頁"><a href="#shows">展覽</a><a href="#video">影片</a><a href="#product">產品</a><a href="#company">公司</a></nav></div>
+  <div class="in stages"><article class="stage"><div class="copy"><h2>MEDICA <span>2026</span></h2><dl class="facts"><dt>展期</dt><dd>2026/11/16（一）–19（四）</dd><dt>地點</dt><dd>Messe Düsseldorf, Hall 3</dd><dt>攤位</dt><dd>3C16-5</dd></dl><p class="count"></p><div class="go"><a class="main" href="medica2026/">打開手冊</a><a class="alt" href="medica2026/booth3d/">攤位 3D</a></div><p class="kept" data-cache="medica26" hidden></p></div><div class="booth"><img src="assets/booth-medica2026.webp" alt="MEDICA 2026 攤位"></div></article><article class="stage"><div class="copy"><h2>WHX Dubai <span>2027</span></h2><dl class="facts"><dt>展期</dt><dd>2027/1/25（一）–28（四）</dd><dt>地點</dt><dd>Dubai Exhibition Centre, Expo City</dd><dt>攤位</dt><dd>S7.D99</dd></dl><p class="count"></p><div class="go"><a class="main" href="whx2027/">打開手冊</a><a class="alt" href="https://claude.ai/artifact/CGpNdwTmr8hK5JkaGm1yaS" target="_blank" rel="noopener">攤位 3D</a></div><p class="kept" data-cache="whx27" hidden></p></div><div class="booth"><img src="assets/booth-whx2027.webp" alt="WHX Dubai 2027 攤位"></div></article><article class="stage"><div class="copy"><h2>AAA <span>2027</span></h2><dl class="facts"><dt>展期</dt><dd>2027/4/7（三）–9（五）</dd><dt>地點</dt><dd>St. Louis, Missouri</dd><dt>攤位</dt><dd>535</dd></dl><p class="count"></p><p class="kept">手冊還沒開始做</p></div><div class="booth"><svg viewBox="0 0 700 430" role="img" aria-label="攤位還沒設計"><path d="M350 90 640 235 350 380 60 235Z" fill="rgba(255,255,255,.05)" stroke="#C6D8E8" stroke-width="3" stroke-dasharray="14 12"/><path d="M350 90V20M60 235v-70M640 235v-70" stroke="#C6D8E8" stroke-width="3" stroke-dasharray="4 10"/><text x="350" y="262" text-anchor="middle" fill="#fff" font-weight="800" font-size="74" letter-spacing="-2">535</text></svg></div></article></div>
+  <svg class="arc" viewBox="7.6 32.7 48 7.9" aria-hidden="true"><path class="p" d="M0 32H70V41H0Z"/><path class="n" d="M6.6 32V32.116C15.326 34.692 24.048 35.579 31.426 35.579 38.805 35.579 49.005 34.228 56.249 32.116V32Z"/><path class="o" transform="matrix(1,0,0,-1,0,40.580736)" d="M56.24893 3.317V8.465C49.00494 6.353 38.80493 5.002 31.42593 5.002 24.04794 5.002 15.32593 5.88901 6.60492 8.465V3.317C13.44592 1.343 23.33792 0 31.42593 0 39.51492 0 49.28394 .972 56.24893 3.317"/></svg>
+</header>
+<main>
+  <div class="in" id="shows"><div class="line" role="group" aria-label="選一個展覽" style="--n:3;--now:0"><button type="button"><i></i><b>MEDICA 2026</b><span>11/16–19</span></button><button type="button"><i></i><b>WHX Dubai 2027</b><span>1/25–28</span></button><button type="button"><i></i><b>AAA 2027</b><span>4/7–9</span></button></div></div>
+  <section id="video"><div class="in"><div class="sh"><h2>影片</h2><p>點一下有 QR code，可以給客人掃</p></div><div class="videos"><button type="button" class="card big" data-q="0" data-w="29"><span class="vt"><img src="https://i.ytimg.com/vi/xEEO1jlkPdU/maxresdefault.jpg" alt="" loading="lazy"></span><b>Good Voice – Listens at the Source</b><span>英文，輔聽器分離式設計短片</span></button><div class="side"><button type="button" class="card" data-q="1" data-w="29"><span class="vt"><img src="https://i.ytimg.com/vi/o5OOetEucYc/hqdefault.jpg" alt="" loading="lazy"></span><span class="tx"><b>OKmeter Match – Intro</b><span>英文，血糖儀操作影片第 1 集</span></span></button><button type="button" class="card" data-q="2" data-w="29"><span class="vt"><img src="https://i.ytimg.com/vi/o72nFoq91eo/hqdefault.jpg" alt="" loading="lazy"></span><span class="tx"><b>GV-SA0360 操作說明</b><span>中文，完整版</span></span></button><button type="button" class="card" data-q="3" data-w="29"><span class="vt"><img src="https://i.ytimg.com/vi/3ktjeJtjhRM/hqdefault.jpg" alt="" loading="lazy"></span><span class="tx"><b>GV-SA0361 操作說明</b><span>中文，完整版</span></span></button><button type="button" class="more" data-q="4" data-w="29">YouTube 官方頻道</button></div></div></div></section>
+  <section id="product" class="wall"><div class="in"><div class="sh"><h2>產品</h2></div><div class="shelf"><div><h3>輔聽器</h3><div class="row" style="--c:3"><button type="button" class="card" data-q="5" data-w="41"><span class="ph"><img src="assets/p-nexus.webp" alt="" loading="lazy"></span><b>Good Voice Nexus</b><span>GV-NX1</span></button><button type="button" class="card" data-q="6" data-w="41"><span class="ph"><img src="assets/p-everyday.webp" alt="" loading="lazy"></span><b>Good Voice Everyday</b><span>GV-SA0360</span></button><button type="button" class="card" data-q="7" data-w="41"><span class="ph"><img src="assets/p-secure.webp" alt="" loading="lazy"></span><b>Good Voice Secure</b><span>GV-SA0361</span></button></div></div><div><h3>血糖儀</h3><div class="row" style="--c:5"><button type="button" class="card" data-q="8" data-w="41"><span class="ph"><img src="assets/p-okpro.webp" alt="" loading="lazy"></span><b>Ok Pro</b><span>OK-8DLJ</span></button><button type="button" class="card" data-q="9" data-w="41"><span class="ph"><img src="assets/p-optima.webp" alt="" loading="lazy"></span><b>Optima</b><span>OK-14H</span></button><button type="button" class="card" data-q="10" data-w="41"><span class="ph"><img src="assets/p-autocode.webp" alt="" loading="lazy"></span><b>AutoCode</b><span>OK-A，語音</span></button><button type="button" class="card" data-q="11" data-w="41"><span class="ph"><img src="assets/p-direct.webp" alt="" loading="lazy"></span><b>Direct</b><span>OK-1NJ</span></button><button type="button" class="card" data-q="12" data-w="41"><span class="ph"><img src="assets/p-match.webp" alt="" loading="lazy"></span><b>Match Premium</b><span>OK-1GJB</span></button></div></div></div></div></section>
+  <section id="company"><div class="in"><div class="sh"><h2>合作與公司</h2></div><div class="co"><button type="button" class="card" data-q="13" data-w="41"><span class="pic"><img src="assets/c-oem.webp" alt="" loading="lazy"></span><b>OEM / ODM</b><span>貼牌代工</span></button><button type="button" class="card" data-q="14" data-w="37"><span class="pic"><img src="assets/c-factory.webp" alt="" loading="lazy"></span><b>Factory Setup</b><span>在地生產試片</span></button><div class="txt"><button type="button" class="card" data-q="15" data-w="29"><b>聯絡表單</b><span>okbiotech.com/en/contact</span></button><button type="button" class="card" data-q="16" data-w="29"><b>英文官網</b><span>okbiotech.com</span></button></div></div></div></section>
+</main>
+<footer></footer>
+<dialog id="dlg" aria-labelledby="dT"><div class="sheet"><div><h3 id="dT"></h3><p id="dN"></p></div><svg id="dQ" role="img" aria-label="QR code"></svg>
+  <div class="acts"><a id="dO" target="_blank" rel="noopener">開啟</a><button type="button" id="dC">複製連結</button><button type="button" class="x" id="dX">關閉</button></div></div></dialog>
 <script>
-document.addEventListener('click', async e => { const b = e.target.closest('button[data-u]'); if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.u); b.textContent = '已複製'; } catch (x) { b.textContent = '請長按連結'; }
-  setTimeout(() => b.textContent = '複製連結', 1800); });
-// 手冊存了多少、移除（只刪離線檔；記住的密碼和練習進度留著，再打開會重新下載）
+const SHOWS = [{"start": "2026-11-16", "end": "2026-11-19"}, {"start": "2027-01-25", "end": "2027-01-28"}, {"start": "2027-04-07", "end": "2027-04-09"}], QR = [["Good Voice – Listens at the Source", "英文，輔聽器分離式設計短片", "https://youtu.be/xEEO1jlkPdU", "fe540bfc145b506ebdaebb74c295dba2c72ec12a1d07faaaafe007de00766d8035e459fd7dc17a8d207f201a697c51864ab9bfdbc8677a11c4d9f60554daa5a0c0258e82d07b33fdc66ffcfd00637c6ff950ea90557913ba1b8fe5d7f087aeb39a43051e55afe0c3930"], ["OKmeter Match – Intro", "英文，血糖儀操作影片第 1 集", "https://youtu.be/o5OOetEucYc", "fecebbfc1288506e82e0bb74c0b5dbaf71aec16cf507faaaafe008b3007f08398ce0855f50d3e3f890866f2a797c579c250f6d9ef6a412994499823e306fe70deee9ac82d1539516a9f926f880437c6ffbb56a505c8f18bab58fe5d4ebeb2eaaf7fd050e71afe475080"], ["GV-SA0360 操作說明", "中文，完整版", "https://youtu.be/o72nFoq91eo", "feb433fc1347506ebad2bb75d875dba3042ec17af907faaaafe0132f0057fdf76bc0f2714cc60485339a3ee9e654b41e1b7eabfe29b063320a617f1d249b677c59e7b461166bd4c13a3f3bff004d444ffab12b9059c914ba180fddd4acf46e90862b05269a2fe105cd0"], ["GV-SA0361 操作說明", "中文，完整版", "https://youtu.be/3ktjeJtjhRM", "fe6173fc108d106e8932bb7552d5dba4582ec17b5507faaaafe01dd7006250e341c39848cbfe5723f306068cb300e510019d2d39add1f114204baf2eeb03cd44f976a7364231376d8d234af80065ec67f97e2bf045eb1aba495f8dd362ceaea1413f05bc188fe618fc8"], ["YouTube 官方頻道", "全部影片", "https://www.youtube.com/@okbiotech", "fed723fc1538906eb982bb7417f5dbab532ec10b4507faaaafe00641009f8f94bba495ad98dcdbc97ad5fc9a37e8b08c18f57d8e4d64b520f0b51a910845eb09e5b1a3ce93e1791bcdbe5dff00469463fa94eb10548f10baa51fddd5bf686e9bc86f04be2edfeb61cc0"], ["Good Voice Nexus", "GV-NX1", "https://www.okbiotech.com/en/product-738317/Good-Voice-Nexus-Watch-Style-Hearing-Aids-OKB-Hearing.html", "fef2e5ca3fc10f2c17906e8bc5e56bb7569c2c15dbaade3322ec172ad12907faaaaaaafe013bf97e008bd25e957cfa86f2bc3e36a0aa55bc33b08eb4b39fad5debe81ce7cfead9c68abb1553effaf9c97e2122d55384151ced108abc56803347a5329c1cf7d295fa5b798d73016a8391f75acfaf4ad258bbd91d4a2a8fef05d57e7ab2be7d68fb3067a061a27f94f488b954fb6d17e76beec8c49cca9edb5a5bda9d2ba8f6ee4e84f80073328fc47fbaeb7d6ab041c1a1918ba919f8dfddd2096d90a6e8f19e491304881d4f6bfead7c869d0"], ["Good Voice Everyday", "GV-SA0360", "https://www.okbiotech.com/en/product-731332/Good-Voice-Everyday-Hearing-Aids-OKB-Hearing.html", "fe42282dbfc100150e506ebe22048bb755d6f395dbad95d43aec176632e507faaaaaaafe01403e6200be0ec2f4be2a9c7c84ddaeafd2b6360a9b82c57f8daaf424706ca44b65bbff3937514b0c70a03d33506fb512e652644cfae7dfd8c3731e8b1b207eeb55893c70cbc107e83b700fdd3b442173606bec1e01d84ef4f37402fee27c869ecfee489438420f13e533bbf6ddbc71770d2b036ffedf7fb661b92b300e73d99a108be1ff004edc8546ff93e8a46b1057f126719bab9a78cfedd7248f1aa2eb059273f104d71b531afec600f75a0"], ["Good Voice Secure", "GV-SA0361", "https://www.okbiotech.com/en/product-738318/Good-Voice-Secure-Hearing-Amplifier-OKB-Hearing.html", "feb424633fc1522825906ea93d166bb74eb37aa5dba9ab6672ec125c0a4507faaaaaaafe00c90681009ff3d0adcba00ebb98ac709da0ff189e2d7a26f7a232e91a2b056525c0f1c55e547eed9eb8bd165797ce908ac0c058cfaf29a73eaafe5646a831809a6d6d3543cb5289e7e611d8c2497105e03072899039c9a29b2819b7960532be7d2daa6c166f24a092222ffc3891ae304da3677dac7329ecb67563b8a041b357c7d3e085fb8071f939453fbda1466b1055c421b1abac14ef3fc5d7537d98b6e9405b557b04898522d5feace8d3c80"], ["Ok Pro", "OK-8DLJ", "https://www.okbiotech.com/en/product-731292/Blood-Glucose-Monitoring-System-OK-PRO.html", "fe61ab0dbfc13e550a506ea8066b8bb75e06d135dbaa2cd63aec174a76e507faaaaaaafe01b01f6200be0cd2f4be2af25c84ed999273b6260729f2817ab1facc2470770d2f65d3ff9b9dd98108399e3954510aca72445306f436a5dfe4e7731e8b85b65dda3587a7c95ab162629fb00fffaef80172b94b401e01019fd5637402204afca6b60c87c0842e11b0d7e533acab65bcf175c6c623a3fe181e3ef1b95af10e61d897bf8335fe006bc89644ff952a856b905d5134f19baceb698fadd5a6cf1eb2ea34b277e90421bb531afee110f75a0"], ["Optima", "OK-14H", "https://www.okbiotech.com/en/product-731317/Blood-Glucose-Monitoring-System-OKmeter-Optima.html", "fe4d2b4dbfc101d518506ea0866a0bb754c6ddb5dbaadcd43aec171676e507faaaaaaafe01de1f6200be51d2f4be5e5b5c84ede681f3b62e0ca4e28576a22b9424706640ab655dff0dedd9c30868fc397451579652555344c0b6a5dffba6730e8b8d06add23589f7b958f0e529f7b01fecdebc0172f089ce1e0129e64c637406c4f13c86b666f70084361d2a57e53b87bd85bcf1656f2a236dfe4e0c3ed1b9715c0e61d88e4d4324fe0046d89644ff886a856b905dc130719ba85b69cfadd4f8ce1e82eb823077e904af7a5312fe9190f75a0"], ["AutoCode", "OK-A，語音", "https://www.okbiotech.com/en/product-738315/Talking-Blood-Glucose-Monitoring-System-AutoCode.html", "fea2173a3fc13a9b37906e8dfaa5cbb757ca8c55dbae241122ec1616d52907faaaaaaafe0122fb7e008bb04e957cfe4fd0bc0e7cb4ebd5b831b31eb4b5b2289feb6c12612184fbc67a6c4debea897ffe4f235f574e9495f058a4b63c78a3cbcca5a30833b2d294b24981dcd4e0ff1391d4cccbaf4a9362f5c91d19f65cef05c46ee932be55e2d1b967ac35902fd4f48be6387b6d040b43e483c45a5d3dc15a41a9cb2daadeed5f05f8006cc299447fb0906debb040ff66b18badfab8dfddd2082d9c86e8d0be4f13049d2f4f63fee7cc869d0"], ["Direct", "OK-1NJ", "https://www.okbiotech.com/en/product-731319/Blood-Glucose-Monitoring-System-OKmeter-Direct.html", "fe092b49bfc123d51b506ea8866a0bb75cc6ddb5dba964d41aec17de76e507faaaaaaafe01cc1f6200be41d2f4be1a7b5c84ede68173b6260d2062857aaaafd4247065e8ef655fff8f8dd9c3080bfe397551569652545344c2b6a5dfe9aff30e0b8c8eadd27588b5b158f0e704afb01fec1cbc0172f0aaec1e0129c64d63740680f13c86b655e700843e1d2a57e5338379e5bcf167e632236dfe4a0a3ed1b9326f0e62d8af4c4324fe0066d89644ff996a856b9051c130719bac9b69cfadd520ce1e82ebc63077e904bf795312fe8191f75a0"], ["Match Premium", "OK-1GJB", "https://www.okbiotech.com/en/product-738316/Blood-Glucose-Monitoring-System-OKmeter-Match-Premium.html", "febfb0203fc1257450506eada9b1ebb74d26cfb5dba45b42e2ec1797523507faaaaaaafe00e8564600a322898912d263cecdc95cfaa56d43a72636173b84baa99aab0962760dcdb5c952f655d3c34d4352c33fb09839e5ec2404eefb4df3dd5d66301f45047cac3cd6884b882007859da52ef76cc42b8a7a5725b98bee3819b088ffaecf92dd81b65f5ba628c3777aa5e6a88aaa08e1e30bffb75cb575676240ec55654acbea8859f880406add447fbc4557aa304ca96631bba114991fc5d32cea9cc6eaed5fc133045ab37780fedcab9aec8"], ["OEM / ODM", "貼牌代工", "https://www.okbiotech.com/en/product-731322/Blood-Glucose-Monitoring-System-OEM-ODM-Services.html", "fe642b4dbfc132d509506eb6c6620bb750e6ddb5dba94cd63aec14aa76e507faaaaaaafe01721f6200be6752f4be5eac5c84edbdc3d3b6360eb8c2857696e84c2c7069e0f5655ffc4e525bc109f0163957512eb5924453488e3685dffaa1130f8b9386add2358b2f395ed1e4e353b01fec2c4e0172e022851e0128d70be374017a08bc86b6bdd70094261f1b37e13383204dbc796d024e272dfe28623af1b91b780c42d88e1de334fe007918b444ff808a8c6b90574134319bad936fcfadd5e0ce0ebeea333277f104cffb5312feb1d0f75a0"], ["Factory Setup", "在地生產試片", "https://www.okbiotech.com/en/product-731331/Complete-factory-Solution-Services.html", "fe4f396bfc108470d06ebfa5aabb752093c5dbae4390aec163c12907faaaaaafe01e81e000be2343f3e0a298cb4ab6855abd8ecb3e0c7a16abfd2f7fac080cb687cfafa87f7187c3b4f2970f704bb7e9b9e84987b2418fcf8bfb7c0a16332e2f6e12fb3ca6209d671af73682a6e5f32fbd4f26ac8947d949288860af87122f286b297e4e9ffa80452ecc6bf98e832ab05cc4d51abad74bffadd7f4c8d6eeb6d2921704fb1e7d1fe8bebe0f8"], ["聯絡表單", "okbiotech.com/en/contact", "https://www.okbiotech.com/en/contact.html", "fe92e3fc1603d06ebd42bb74a8b5dba9ebaec1240107faaaafe00ae3009fd3c4bb290b8d91a670c85af1a89be69bb0c471f17dc89f74ad9900b53b0d8845e1ebc5b7e97793e12f27ce6ecdff0065bc63face6b10522f13bae6bfd5d49f286e89d36f04c702dfeb518c0"], ["英文官網", "okbiotech.com", "https://www.okbiotech.com/en", "fe2ee3fc159e906e8806bb750dc5dbad9b2ec1370507faaaafe01db4005eedb6d5ce338fb6a3e1c85a7df09a2318651ab4115cfa1afd30b7269eafdf694c85318e3dd1246bd99b2c4e334cfe004cbc73f93c6a9050b71bbab55f95d6830bae8adb6f051909dfe191b80"]];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const DAY = 864e5, day = s => Date.parse(s + 'T00:00:00Z') / DAY;
+const today = day(new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Taipei'}).format(new Date()));
+function pickShow(i){ $$('.stage').forEach((e, k) => { e.classList.toggle('on', k === i); e.inert = k !== i; }); $$('.line button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+let next = SHOWS.findIndex(s => day(s.end) >= today); if (next < 0) next = SHOWS.length - 1;
+SHOWS.forEach((s, i) => { const a = day(s.start), z = day(s.end), c = $$('.stage .count')[i];
+  c.innerHTML = today < a ? '還有<b>' + (a - today) + '</b>天開展' : today <= z ? '展期第<b>' + (today - a + 1) + '</b>天' : '已結束';
+  $$('.line button')[i].classList.toggle('past', z < today); });
+{ let p = 0; const n = SHOWS.length - 1;                      // 橘線畫到今天
+  for (let i = 0; i < n; i++) { const a = day(SHOWS[i].end), z = day(SHOWS[i + 1].start); if (today >= a) p = i + Math.min(1, (today - a) / (z - a)); }
+  $('.line').style.setProperty('--now', p / SHOWS.length); }
+$$('.line button').forEach((b, i) => b.onclick = () => { pickShow(i); if (innerWidth < 861) $('#top').scrollIntoView(); });
+pickShow(next);
+const dlg = $('#dlg');
+document.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const [t, n, u, bits] = QR[+b.dataset.q];
+  let d = '', z = ''; for (const h of bits) z += parseInt(h, 16).toString(2).padStart(4, '0');
+  const m = +b.dataset.w; for (let i = 0; i < m * m; i++) if (z[i] === '1') d += 'M' + (i % m) + ' ' + (i / m | 0) + 'h1v1h-1z';
+  $('#dT').textContent = t; $('#dN').textContent = n; $('#dQ').setAttribute('viewBox', '-2 -2 ' + (m + 4) + ' ' + (m + 4)); $('#dQ').innerHTML = '<path shape-rendering="crispEdges" fill="#003057" d="' + d + '"/>';
+  $('#dO').href = u; $('#dC').textContent = '複製連結'; dlg.showModal(); $('#dO').focus({preventScroll: true}); });
+$('#dC').onclick = async () => { try { await navigator.clipboard.writeText($('#dO').href); $('#dC').textContent = '已複製'; } catch (x) { $('#dC').textContent = '請長按「開啟」複製'; } };
+$('#dX').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+$$('.vt img').forEach(i => { const f = () => i.remove(); /* 沒有大圖就用小圖，再沒有就留深藍底 */ const g = () => i.src.includes('maxres') ? i.src = i.src.replace('maxres', 'hq') : f(); i.onerror = g; if (i.complete && !i.naturalWidth && i.src) g(); });
 async function kept(el){ const n = el.dataset.cache; el.hidden = true; if (!(await caches.has(n))) return;
   const c = await caches.open(n); let s = 0;
   for (const q of await c.keys()) { const r = await c.match(q); if (r) s += +r.headers.get('content-length') || (await r.blob()).size; }
@@ -54,6 +193,6 @@ async function kept(el){ const n = el.dataset.cache; el.hidden = true; if (!(awa
         await c.delete(q); } }
     if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope.startsWith(old)) await r.unregister();
   } catch (x) {}
-  document.querySelectorAll('.kept').forEach(kept); })();
+  $$('.kept[data-cache]').forEach(kept); })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 </script></body></html>

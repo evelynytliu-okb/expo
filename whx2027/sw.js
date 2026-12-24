@@ -1,6 +1,6 @@
-// WHX Dubai 2027 出差手冊：離線快取。版本 20261224-173407（每次 build 都會變 → 瀏覽器會自動裝新版）
+// WHX Dubai 2027 出差手冊：離線快取。版本 20261224-175146（每次 build 都會變 → 瀏覽器會自動裝新版）
 const CACHE = 'whx27';
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', '../assets/okb-reverse.svg', '../assets/latin.woff2', '../assets/booth-whx2027.webp'];
 self.addEventListener('install', e => {
   // 一定從網路抓新頁面（cache:'reload' 跳過 HTTP 快取），存進快取後立刻接手
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u =>

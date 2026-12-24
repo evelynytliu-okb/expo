@@ -1,6 +1,6 @@
-// MEDICA 2026 出差手冊：離線快取。版本 20261118-234641（每次 build 都會變 → 瀏覽器會自動裝新版）
+// MEDICA 2026 出差手冊：離線快取。版本 20261224-175146（每次 build 都會變 → 瀏覽器會自動裝新版）
 const CACHE = 'medica26';
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', '../assets/okb-reverse.svg', '../assets/latin.woff2', '../assets/booth-medica2026.webp'];
 self.addEventListener('install', e => {
   // 一定從網路抓新頁面（cache:'reload' 跳過 HTTP 快取），存進快取後立刻接手
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u =>
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   if (!sameOrigin && !font) return;
   if (req.cache === 'reload' || req.cache === 'no-store') {             // 「檢查更新」或強制重新整理：走網路並更新快取
     e.respondWith(fetch(req).then(res => {
-      if (res.ok && sameOrigin) caches.open(CACHE).then(c => c.put(req, res.clone()));
+      if (res.ok && sameOrigin){ const k = res.clone(); caches.open(CACHE).then(c => c.put(req, k)); }
       return res;
     }).catch(() => caches.match(req, {ignoreSearch: true})));
     return;
